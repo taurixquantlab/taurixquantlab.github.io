@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAURIX Quant Lab — Ingeniería de Sistemas Cuantitativos &amp; Prop-Firm Risk</title>
+  <meta name="description" content="Laboratorio independiente de ingeniería cuantitativa para futuros y cuentas fondeadas. 11 años de datos reales, 18,438 estrategias auditadas, 200M ticks, libros en Amazon y software Python anti-fallos. 0% venta de señales." />
+  <meta name="keywords" content="TAURIX Quant Lab, trading algoritmico, trading de futuros, cuentas fondeadas, prop firm engineering, python algorithmic trading, backtesting futures, MES, MNQ" />
+  <meta property="og:title" content="TAURIX Quant Lab — Prop-Firm Systems Engineering &amp; Audited Quant Research" />
+  <meta property="og:description" content="18,438 strategies audited · 200M real ticks · Amazon Color Paperbacks &amp; Kindle ($9.99) · Zero-dependency Python Guard Kit · 0% signal selling." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/bundle.png" />
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TAURIX Quant Lab",
+    "email": "taurixquantlab@gmail.com",
+    "description": "Independent quantitative systems engineering lab publishing audited futures & prop-firm research, technical books, and fail-safe Python software.",
+    "sameAs": [
+      "https://taurixlab.gumroad.com",
+      "https://t.me/TaurixQuantLab",
+      "https://youtube.com/@TAURIXQuantLab",
+      "https://x.com/TaurixQuant",
+      "https://www.instagram.com/taurixquant/",
+      "https://www.tiktok.com/@taurixquant",
+      "https://www.reddit.com/user/TaurixQuantLab/"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg-top: #0d1b36;
+      --bg-mid: #061024;
+      --bg-deep: #020611;
+      --card: rgba(10, 22, 46, 0.88);
+      --border: rgba(134, 180, 227, 0.22);
+      --gold: #f2d68a;
+      --blue: #86b4e3;
+      --emerald: #10b981;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 10%, rgba(30, 64, 175, 0.28), transparent 45%),
+                  linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(4, 10, 24, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 74px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: 3px; color: var(--gold); font-size: 1.15rem; }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(242, 214, 138, 0.45); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.92rem; font-weight: 600; color: var(--blue); }
+    .nav-links a:hover { color: var(--gold); }
+    .lang-btn {
+      background: rgba(242, 214, 138, 0.12);
+      border: 1px solid rgba(242, 214, 138, 0.55);
+      color: var(--gold);
+      padding: 7px 14px; border-radius: 999px;
+      font-weight: 800; font-size: 0.82rem; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn:hover { background: var(--gold); color: var(--bg-deep); }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .pill {
+      display: inline-block; padding: 7px 18px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.5);
+      color: var(--emerald); font-family: Consolas, monospace; font-size: 0.82rem; font-weight: 800;
+      letter-spacing: 1.5px; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.65rem); font-weight: 900; line-height: 1.12;
+      color: #ffffff; max-width: 920px; margin: 0 auto 20px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      font-size: 1.12rem; color: var(--blue); max-width: 760px; margin: 0 auto 34px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 48px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 26px; border-radius: 14px; font-weight: 800; font-size: 0.98rem;
+      transition: transform 0.15s, box-shadow 0.2s; cursor: pointer; border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--emerald); color: #020611; box-shadow: 0 10px 28px rgba(16, 185, 129, 0.28); }
+    .btn-gold { background: var(--gold); color: #020611; box-shadow: 0 10px 28px rgba(242, 214, 138, 0.22); }
+    .btn-outline { background: rgba(13, 27, 54, 0.7); color: #ffffff; border: 1px solid var(--border); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-top: 12px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px 18px; text-align: center;
+    }
+    .kpi .num { font-family: Consolas, monospace; font-size: 1.85rem; font-weight: 900; color: var(--gold); }
+    .kpi .lbl { font-size: 0.85rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .sec-head { text-align: center; margin-bottom: 42px; }
+    .sec-tag { font-family: Consolas, monospace; color: var(--emerald); font-size: 0.82rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    .sec-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 900; color: #fff; margin: 10px 0 12px; }
+    .sec-head p { color: var(--muted); max-width: 700px; margin: 0 auto; }
+
+    /* Audit Findings Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card .badge {
+      font-family: Consolas, monospace; font-size: 0.75rem; font-weight: 800;
+      color: var(--gold); letter-spacing: 1px; margin-bottom: 10px;
+    }
+    .card .big-stat {
+      font-family: Consolas, monospace; font-size: 2rem; font-weight: 900; color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .card .big-stat.red { color: #f87171; }
+    .card .big-stat.green { color: #34d399; }
+    .card h3 { font-size: 1.12rem; color: var(--blue); margin-bottom: 10px; }
+    .card p { font-size: 0.93rem; color: var(--muted); }
+
+    /* Interactive Friction Calculator */
+    .calc-box {
+      background: linear-gradient(135deg, rgba(13, 27, 54, 0.95), rgba(6, 16, 36, 0.98));
+      border: 1px solid rgba(242, 214, 138, 0.45);
+      border-radius: 24px; padding: 34px; max-width: 920px; margin: 0 auto;
+    }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    @media (max-width: 760px) { .calc-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    .slider-group { margin-bottom: 18px; }
+    .slider-group label { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .slider-group input[type=range] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .calc-out {
+      background: #020611; border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    }
+    .calc-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(134,180,227,0.12); font-size: 0.94rem; }
+    .calc-row:last-child { border-bottom: none; }
+    .calc-row strong { font-family: Consolas, monospace; font-size: 1.05rem; }
+
+    /* Products Grid */
+    .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+    .prod {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .prod:hover { border-color: rgba(242, 214, 138, 0.6); transform: translateY(-3px); }
+    .prod.featured { border: 2px solid var(--gold); box-shadow: 0 12px 40px rgba(242, 214, 138, 0.14); }
+    .prod img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #020611; }
+    .prod-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+    .prod-price { font-family: Consolas, monospace; font-size: 1.55rem; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+    .prod-price .old { font-size: 1rem; color: var(--muted); text-decoration: line-through; margin-left: 8px; }
+    .prod h3 { font-size: 1.15rem; color: #fff; margin-bottom: 10px; }
+    .prod p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; flex: 1; }
+    .prod-actions { display: flex; flex-direction: column; gap: 8px; }
+    .prod-actions .btn { padding: 11px 16px; font-size: 0.9rem; width: 100%; }
+
+    /* Lab Stack (Affiliates) */
+    .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .stack-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .stack-card:hover { border-color: rgba(16, 185, 129, 0.55); transform: translateY(-2px); }
+    .stack-cat {
+      font-family: Consolas, monospace; font-size: 0.74rem; font-weight: 800;
+      color: var(--emerald); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .stack-card h3 { font-size: 1.12rem; color: #fff; margin-bottom: 8px; }
+    .stack-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; flex: 1; }
+    .stack-card .btn { width: 100%; padding: 10px 14px; font-size: 0.88rem; }
+    .stack-disclosure {
+      margin-top: 22px; text-align: center; font-size: 0.8rem; color: var(--muted);
+      background: rgba(2, 6, 17, 0.55); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 18px;
+    }
+
+    /* Anti-Scam Manifesto */
+    .manifesto {
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 24px; padding: 36px;
+    }
+    .manifesto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 22px; }
+    .m-item { background: rgba(2, 6, 17, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .m-item h4 { color: var(--gold); margin-bottom: 6px; font-size: 0.98rem; }
+    .m-item p { color: var(--muted); font-size: 0.88rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 42px 0 54px; text-align: center; color: var(--muted); font-size: 0.88rem;
+    }
+    .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 22px; }
+    .socials a {
+      padding: 8px 16px; border-radius: 999px; background: var(--card);
+      border: 1px solid var(--border); color: var(--blue); font-weight: 700; font-size: 0.85rem;
+    }
+    .socials a:hover { border-color: var(--gold); color: var(--gold); }
+    .disclaimer { max-width: 820px; margin: 14px auto 0; font-size: 0.78rem; color: #64748b; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand">
+      <img src="assets/logo.png" alt="TAURIX Quant Lab" />
+      <span>TAURIX</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#auditoria" data-es="Auditoría 2026" data-en="2026 Audit">Auditoría 2026</a>
+      <a href="#calculadora" data-es="Calculadora" data-en="Calculator">Calculadora</a>
+      <a href="#catalogo" data-es="Libros &amp; Software" data-en="Books &amp; Software">Libros &amp; Software</a>
+      <a href="#stack" data-es="Stack Oficial" data-en="Lab Stack">Stack Oficial</a>
+      <a href="#manifiesto" data-es="Anti-Estafas" data-en="Anti-Scam Policy">Anti-Estafas</a>
+    </nav>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">🌐 EN / ES</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="pill" data-es="LABORATORIO QUANT INDEPENDIENTE · 0% VENTA DE SEÑALES" data-en="INDEPENDENT QUANT LAB · 0% SIGNAL SELLING">
+      LABORATORIO QUANT INDEPENDIENTE · 0% VENTA DE SEÑALES
+    </div>
+    <h1 data-es="Ingeniería Real de Sistemas para <span>Futuros y Cuentas Fondeadas</span>" data-en="Real Systems Engineering for <span>Futures &amp; Prop-Firm Accounts</span>">
+      Ingeniería Real de Sistemas para <span>Futuros y Cuentas Fondeadas</span>
+    </h1>
+    <p data-es="Sometimos 18,438 estrategias, 200 millones de ticks y 11 años de datos reales a auditoría prerregistrada. Publicamos libros técnicos en Amazon, investigación transparente y software Python anti-fallos."
+       data-en="We subjected 18,438 strategies, 200 million real ticks, and 11 years of futures data to pre-registered auditing. Technical books on Amazon, transparent research, and zero-dependency Python risk software.">
+      Sometimos 18,438 estrategias, 200 millones de ticks y 11 años de datos reales a auditoría prerregistrada. Publicamos libros técnicos en Amazon, investigación transparente y software Python anti-fallos.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://taurixlab.gumroad.com/l/taurix-starter-free" target="_blank" rel="noopener"
+         data-es="🎁 Descargar Starter Pack Gratis ($0)" data-en="🎁 Download Free Starter Pack ($0)">
+        🎁 Descargar Starter Pack Gratis ($0)
+      </a>
+      <a class="btn btn-gold" href="#catalogo"
+         data-es="📚 Ver Libros Amazon &amp; Guard Kit" data-en="📚 Explore Amazon Books &amp; Guard Kit">
+        📚 Ver Libros Amazon &amp; Guard Kit
+      </a>
+      <a class="btn btn-outline" href="https://t.me/TaurixQuantLab" target="_blank" rel="noopener"
+         data-es="📡 Canal Telegram 24/7" data-en="📡 24/7 Telegram Quant Channel">
+        📡 Canal Telegram 24/7
+      </a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="num">18,438 → 0</div>
+        <div class="lbl" data-es="Estrategias vs. Control Estricto (11 años)" data-en="Strategies vs. Strict Control (11 yrs)">Estrategias vs. Control Estricto (11 años)</div>
+      </div>
+      <div class="kpi">
+        <div class="num">200M+</div>
+        <div class="lbl" data-es="Ticks reales auditados en futuros MES" data-en="Real MES futures ticks audited">Ticks reales auditados en futuros MES</div>
+      </div>
+      <div class="kpi">
+        <div class="num">+69.4%</div>
+        <div class="lbl" data-es="Costo oculto real ($0.72 → $1.22/ct)" data-en="Hidden real friction ($0.72 → $1.22/ct)">Costo oculto real ($0.72 → $1.22/ct)</div>
+      </div>
+      <div class="kpi">
+        <div class="num">0 / 8</div>
+        <div class="lbl" data-es="Colisiones con Candado Atómico O_EXCL" data-en="Collisions with Atomic O_EXCL Lock">Colisiones con Candado Atómico O_EXCL</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANNUAL AUDIT FINDINGS -->
+  <section id="auditoria">
+    <div class="sec-head">
+      <div class="sec-tag" data-es="INFORME ANUAL DE AUDITORÍA 2026" data-en="ANNUAL 2026 QUANT AUDIT REPORT">INFORME ANUAL DE AUDITORÍA 2026</div>
+      <h2 data-es="Datos Reales Sin Filtro (2015–2026)" data-en="Unfiltered Audited Findings (2015–2026)">Datos Reales Sin Filtro (2015–2026)</h2>
+      <p data-es="Todas las hipótesis fueron prerregistradas por escrito antes de ejecutar pruebas históricas con comisiones y deslizamiento real."
+         data-en="Every hypothesis was pre-registered in writing prior to running tests with reconciled commissions and conservative slippage.">
+        Todas las hipótesis fueron prerregistradas por escrito antes de ejecutar pruebas históricas con comisiones y deslizamiento real.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <div class="badge" data-es="FRICCIÓN REAL · 2,106 TRADES" data-en="REAL FRICTION · 2,106 TRADES">FRICCIÓN REAL · 2,106 TRADES</div>
+          <div class="big-stat red">$0.72 → $1.22</div>
+          <h3 data-es="El error silencioso de +69.4% en comisiones" data-en="The silent +69.4% commission discrepancy">El error silencioso de +69.4% en comisiones</h3>
+          <p data-es="Al conciliar saldos reales de bróker (6,279 contratos), pasar de deslizamiento central a pesimista recorta los retiros acumulados de $77,718 a $18,986 (−75%)."
+             data-en="Reconciling actual broker balance deltas (6,279 contracts), shifting from central to pessimistic slippage slashes cumulative payouts from $77,718 to $18,986 (-75%).">
+            Al conciliar saldos reales de bróker (6,279 contratos), pasar de deslizamiento central a pesimista recorta los retiros acumulados de $77,718 a $18,986 (−75%).
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="badge" data-es="200 MILLONES DE TICKS · SCALPING" data-en="200 MILLION TICKS · SCALPING">200 MILLONES DE TICKS · SCALPING</div>
+          <div class="big-stat red">PF 0.61–0.80</div>
+          <h3 data-es="4 de 4 estrategias de Order Flow perdieron" data-en="4 out of 4 Order-Flow scalps lost money">4 de 4 estrategias de Order Flow perdieron</h3>
+          <p data-es="En barras de 1 segundo con cruce estricto de órdenes límite: Divergencia Delta (PF 0.70), Desequilibrio Apertura (PF 0.80) y VWAP 2σ (PF 0.61). Todas bajo el azar p95."
+             data-en="On 1-second bars with strict limit-fill crossing: Delta Divergence (PF 0.70), Opening Imbalance (PF 0.80), and VWAP 2σ (PF 0.61). All fell below random chance p95.">
+            En barras de 1 segundo con cruce estricto de órdenes límite: Divergencia Delta (PF 0.70), Desequilibrio Apertura (PF 0.80) y VWAP 2σ (PF 0.61). Todas bajo el azar p95.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="badge" data-es="MITOS DE REDES · 11 AÑOS ES &amp; NQ" data-en="SOCIAL MYTHS · 11 YRS ES &amp; NQ">MITOS DE REDES · 11 AÑOS ES &amp; NQ</div>
+          <div class="big-stat red">8 / 8 Pierden</div>
+          <h3 data-es="FVG, Regla 80% POC y Barridos PDH/PDL" data-en="FVG, 80% POC Rule &amp; PDH/PDL Sweeps">FVG, Regla 80% POC y Barridos PDH/PDL</h3>
+          <p data-es="FVG ruptura dio PF 0.71–1.10; la Regla 80% POC solo ganó 36–42% (PF 0.74 en 2024–26); y 8 de 8 barridos de liquidez perdieron (NQ 2024–26 cayó a PF ~0.50)."
+             data-en="FVG breakouts hit PF 0.71–1.10; the 80% POC rule won only 36–42% (PF 0.74 in 2024–26); and 8 of 8 liquidity sweeps lost money (NQ 2024–26 fell to PF ~0.50).">
+            FVG ruptura dio PF 0.71–1.10; la Regla 80% POC solo ganó 36–42% (PF 0.74 en 2024–26); y 8 de 8 barridos de liquidez perdieron (NQ 2024–26 cayó a PF ~0.50).
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="badge" data-es="FLUJO INSTITUCIONAL · 12 AÑOS" data-en="INSTITUTIONAL FLOW · 12 YEARS">FLUJO INSTITUCIONAL · 12 AÑOS</div>
+          <div class="big-stat green">PF 1.72 / 1.65</div>
+          <h3 data-es="Dark Pools (DIX) sí sobrevivió fuera de muestra" data-en="Dark Pools (DIX) survived out-of-sample">Dark Pools (DIX) sí sobrevivió fuera de muestra</h3>
+          <p data-es="Entre 14 motores institucionales (2015–2026), el COT falló fuera de muestra (PF 1.35 → 0.74), pero DIX alto mantuvo PF 1.72 y 1.65 mientras DIX bajo perdió en 11 de 12 años."
+             data-en="Across 14 institutional drivers (2015–2026), COT flipped out-of-sample (PF 1.35 → 0.74), while high DIX held PF 1.72 &amp; 1.65 and low DIX lost in 11 of 12 years.">
+            Entre 14 motores institucionales (2015–2026), el COT falló fuera de muestra (PF 1.35 → 0.74), pero DIX alto mantuvo PF 1.72 y 1.65 mientras DIX bajo perdió en 11 de 12 años.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="badge" data-es="INTERÉS COMPUESTO · 22 VENTANAS" data-en="COMPOUNDING AUDIT · 22 WINDOWS">INTERÉS COMPUESTO · 22 VENTANAS</div>
+          <div class="big-stat green">$500 → $3,299</div>
+          <h3 data-es="El tamaño óptimo duplica tu mediana a 12 meses" data-en="Optimal sizing doubles 12-month median">El tamaño óptimo duplica tu mediana a 12 meses</h3>
+          <p data-es="Empezando con $500 (+4% fricción): 1 contrato dio $1,464, 50% con tope subió a $3,299 (+125%), pero subir a 80%–100% desplomó la mediana a $105–$409."
+             data-en="Starting with $500 (+4% friction): fixed 1 ct gave $1,464, 50% capped sizing doubled to $3,299 (+125%), while 80%–100% sizing collapsed median equity to $105–$409.">
+            Empezando con $500 (+4% fricción): 1 contrato dio $1,464, 50% con tope subió a $3,299 (+125%), pero subir a 80%–100% desplomó la mediana a $105–$409.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="badge" data-es="PROTECCIÓN PROP-FIRM · PYTHON" data-en="PROP-FIRM PROTECTION · PYTHON">PROTECCIÓN PROP-FIRM · PYTHON</div>
+          <div class="big-stat green">0% Quiebras Sim.</div>
+          <h3 data-es="Escalonamiento + Candado Atómico O_EXCL" data-en="Account Staggering + Atomic O_EXCL Lock">Escalonamiento + Candado Atómico O_EXCL</h3>
+          <p data-es="Apretar stops a $150 en drawdown sube el riesgo zombi 18× (2.5% → 45.5%). Escalonar 5 cuentas + candado atómico O_EXCL elimina colisiones (8/8 → 0/8)."
+             data-en="Tightening stops to $150 in drawdown spikes zombie risk 18× (2.5% → 45.5%). Staggering 5 accounts + atomic O_EXCL locks cut cross-account collisions from 8/8 to 0/8.">
+            Apretar stops a $150 en drawdown sube el riesgo zombi 18× (2.5% → 45.5%). Escalonar 5 cuentas + candado atómico O_EXCL elimina colisiones (8/8 → 0/8).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CALCULATOR -->
+  <section id="calculadora">
+    <div class="sec-head">
+      <div class="sec-tag" data-es="HERRAMIENTA INTERACTIVA" data-en="INTERACTIVE ENGINEERING TOOL">HERRAMIENTA INTERACTIVA</div>
+      <h2 data-es="Calculadora de Fricción Oculta en Futuros Micro" data-en="Micro Futures Hidden Friction Calculator">Calculadora de Fricción Oculta en Futuros Micro</h2>
+      <p data-es="Mide cuánto dinero real te cuesta al año confiar en el campo 'fees' de tu plataforma ($0.72) frente al costo real conciliado ($1.22 + deslizamiento)."
+         data-en="See how much money trusting your API's 'fees' column ($0.72) costs you per year vs. reconciled all-in friction ($1.22 + live slippage).">
+        Mide cuánto dinero real te cuesta al año confiar en el campo 'fees' de tu plataforma ($0.72) frente al costo real conciliado ($1.22 + deslizamiento).
+      </p>
+    </div>
+
+    <div class="calc-box">
+      <div class="calc-grid">
+        <div>
+          <div class="slider-group">
+            <label><span data-es="Operaciones por semana" data-en="Trades per week">Operaciones por semana</span><span id="vTrades">25</span></label>
+            <input type="range" id="rTrades" min="5" max="120" value="25" oninput="calcFriction()" />
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Contratos Micro promedio (MES/MNQ)" data-en="Avg Micro contracts (MES/MNQ)">Contratos Micro promedio (MES/MNQ)</span><span id="vCts">3</span></label>
+            <input type="range" id="rCts" min="1" max="15" value="3" oninput="calcFriction()" />
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Deslizamiento real (ticks ida y vuelta)" data-en="Real slippage (round-turn ticks)">Deslizamiento real (ticks ida y vuelta)</span><span id="vTicks">2</span></label>
+            <input type="range" id="rTicks" min="0" max="6" value="2" oninput="calcFriction()" />
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="calc-row">
+            <span data-es="Contratos / año (50 sem.)" data-en="Contracts / year (50 wks)">Contratos / año (50 sem.)</span>
+            <strong id="oAnnualCts">3,750</strong>
+          </div>
+          <div class="calc-row">
+            <span data-es="Costo que muestra tu API ($0.72)" data-en="Cost shown by API ($0.72)">Costo que muestra tu API ($0.72)</span>
+            <strong id="oApiCost" style="color:var(--blue)">$2,700</strong>
+          </div>
+          <div class="calc-row">
+            <span data-es="Costo real conciliado + slippage" data-en="True reconciled cost + slippage">Costo real conciliado + slippage</span>
+            <strong id="oRealCost" style="color:#f87171">$13,950</strong>
+          </div>
+          <div class="calc-row">
+            <span data-es="Fuga invisible anual" data-en="Invisible annual drag">Fuga invisible anual</span>
+            <strong id="oDrag" style="color:var(--gold)">−$11,250 / año</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICIAL CATALOG -->
+  <section id="catalogo">
+    <div class="sec-head">
+      <div class="sec-tag" data-es="PUBLICACIONES Y SOFTWARE OFICIAL" data-en="OFFICIAL BOOKS &amp; SOFTWARE">PUBLICACIONES Y SOFTWARE OFICIAL</div>
+      <h2 data-es="Biblioteca y Herramientas TAURIX Quant Lab" data-en="TAURIX Quant Lab Library &amp; Tools">Biblioteca y Herramientas TAURIX Quant Lab</h2>
+      <p data-es="Empieza gratis comprobando nuestra metodología, o accede directo a los tratados completos en Amazon y el código Python de protección."
+         data-en="Start for $0 verifying our engineering rigor, or jump straight into our Amazon treatises and production Python protection kit.">
+        Empieza gratis comprobando nuestra metodología, o accede directo a los tratados completos en Amazon y el código Python de protección.
+      </p>
+    </div>
+
+    <div class="prod-grid">
+      <!-- 1. Free Starter Pack -->
+      <div class="prod">
+        <img src="assets/starter.png" alt="TAURIX Free Starter Pack" />
+        <div class="prod-body">
+          <div class="prod-price">$0 <span style="font-size:0.85rem;color:var(--emerald)">GRATIS / FREE</span></div>
+          <h3 data-es="TAURIX Starter Pack Gratis (ES + EN)" data-en="TAURIX Free Starter Pack (EN + ES)">TAURIX Starter Pack Gratis (ES + EN)</h3>
+          <p data-es="Muestra real de auditoría de costos ocultos + 4 checklists operativos (premarket, conciliación física, modo cautela macro y colchón vivo). Cero riesgo."
+             data-en="Real hidden-friction audit sample + 4 operational checklists (premarket, reconciliation, macro caution &amp; live cushion). Zero risk.">
+            Muestra real de auditoría de costos ocultos + 4 checklists operativos (premarket, conciliación física, modo cautela macro y colchón vivo). Cero riesgo.
+          </p>
+          <div class="prod-actions">
+            <a class="btn btn-primary" href="https://taurixlab.gumroad.com/l/taurix-starter-free" target="_blank" rel="noopener" data-es="Descargar Gratis ($0)" data-en="Download Free ($0)">Descargar Gratis ($0)</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Spanish Book -->
+      <div class="prod">
+        <img src="assets/book_es.png" alt="Tratado Técnico TAURIX Español" />
+        <div class="prod-body">
+          <div class="prod-price">$9.99 <span style="font-size:0.85rem;color:var(--blue)">Kindle · $49.99 Impreso</span></div>
+          <h3>Tratado Técnico TAURIX (Español · 144 págs)</h3>
+          <p data-es="6 Partes, 15 Capítulos, 16 gráficos auditados y 4 apéndices ejecutables en Python. Disponible en Amazon (Kindle y Tapa Blanda a Color) y PDF en Gumroad."
+             data-en="Complete Spanish edition: 144 pages, 16 audited charts &amp; 4 executable Python appendices. Available on Amazon (Kindle &amp; Color Paperback) and Gumroad PDF.">
+            6 Partes, 15 Capítulos, 16 gráficos auditados y 4 apéndices ejecutables en Python. Disponible en Amazon (Kindle y Tapa Blanda a Color) y PDF en Gumroad.
+          </p>
+          <div class="prod-actions">
+            <a class="btn btn-gold" href="https://a.co/d/0hZdgb2B" target="_blank" rel="noopener" data-es="📚 Ver en Amazon ($9.99 / $49.99)" data-en="📚 Buy on Amazon ($9.99 / $49.99)">📚 Ver en Amazon ($9.99 / $49.99)</a>
+            <a class="btn btn-outline" href="https://taurixlab.gumroad.com/l/tratado-taurix-es" target="_blank" rel="noopener" data-es="PDF Digital Gumroad ($39)" data-en="Gumroad Digital PDF ($39)">PDF Digital Gumroad ($39)</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. English Book -->
+      <div class="prod">
+        <img src="assets/book_en.png" alt="TAURIX Systems Engineering Treatise English" />
+        <div class="prod-body">
+          <div class="prod-price">$9.99 <span style="font-size:0.85rem;color:var(--blue)">Kindle · $49.99 Print</span></div>
+          <h3>TAURIX Systems Treatise (English · 130+ pp)</h3>
+          <p data-es="Edición integral en inglés: auditoría cuantitativa, simulación Monte Carlo, arquitectura anti-fallos en Python y portafolios multi-activo."
+             data-en="Full English edition: 6 Parts, 15 Chapters, 16 audited charts &amp; 4 executable Python appendices. Available in Amazon Kindle, Color Paperback, and Gumroad PDF.">
+            Edición integral en inglés: auditoría cuantitativa, simulación Monte Carlo, arquitectura anti-fallos en Python y portafolios multi-activo.
+          </p>
+          <div class="prod-actions">
+            <a class="btn btn-gold" href="https://a.co/d/0cwAtz6i" target="_blank" rel="noopener" data-es="📚 Ver en Amazon ($9.99 / $49.99)" data-en="📚 Buy on Amazon ($9.99 / $49.99)">📚 Ver en Amazon ($9.99 / $49.99)</a>
+            <a class="btn btn-outline" href="https://taurixlab.gumroad.com/l/taurix-treatise-en" target="_blank" rel="noopener" data-es="PDF Digital Gumroad ($49)" data-en="Gumroad Digital PDF ($49)">PDF Digital Gumroad ($49)</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Guard Kit -->
+      <div class="prod">
+        <img src="assets/guard_kit.png" alt="TAURIX Prop-Firm Guard Kit" />
+        <div class="prod-body">
+          <div class="prod-price">$99 <span style="font-size:0.82rem;color:var(--emerald)">Code: TAURIX15 (−15%)</span></div>
+          <h3>TAURIX Prop-Firm Guard Kit v1.0</h3>
+          <p data-es="4 módulos Python puros (0 dependencias externas): Candado Atómico O_EXCL Anti-Hedge, Auditor Semanal de Slippage, Ledger SQLite SHA-256 y Panel Kill-Switch."
+             data-en="4 zero-dependency production Python modules: Atomic O_EXCL Anti-Hedge Lock, Weekly Slippage Auditor, SHA-256 SQLite Ledger &amp; Web Kill-Switch Desk.">
+            4 módulos Python puros (0 dependencias externas): Candado Atómico O_EXCL Anti-Hedge, Auditor Semanal de Slippage, Ledger SQLite SHA-256 y Panel Kill-Switch.
+          </p>
+          <div class="prod-actions">
+            <a class="btn btn-gold" href="https://taurixlab.gumroad.com/l/taurix-guard-kit" target="_blank" rel="noopener" data-es="🛡️ Obtener Guard Kit ($99)" data-en="🛡️ Get Guard Kit ($99)">🛡️ Obtener Guard Kit ($99)</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Complete Bundle -->
+      <div class="prod featured">
+        <img src="assets/bundle.png" alt="TAURIX Complete Quant Lab Bundle" />
+        <div class="prod-body">
+          <div class="prod-price">$119 <span class="old">$187</span></div>
+          <h3 data-es="🏛️ Complete Quant Lab Bundle (Ahorra $68)" data-en="🏛️ Complete Quant Lab Bundle (Save $68)">🏛️ Complete Quant Lab Bundle (Ahorra $68)</h3>
+          <p data-es="Todo el ecosistema en una sola descarga: Tratado ES + Treatise EN + Prop-Firm Guard Kit (4 módulos Python). Usa el código TAURIX15 para 15% OFF adicional."
+             data-en="Entire ecosystem in one instant download: ES Treatise + EN Treatise + Prop-Firm Guard Kit (4 Python modules). Use code TAURIX15 for an extra 15% OFF.">
+            Todo el ecosistema en una sola descarga: Tratado ES + Treatise EN + Prop-Firm Guard Kit (4 módulos Python). Usa el código TAURIX15 para 15% OFF adicional.
+          </p>
+          <div class="prod-actions">
+            <a class="btn btn-primary" href="https://taurixlab.gumroad.com/l/taurix-complete-bundle" target="_blank" rel="noopener" data-es="🔥 Comprar Bundle Completo ($119)" data-en="🔥 Get Complete Bundle ($119)">🔥 Comprar Bundle Completo ($119)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICIAL LAB STACK (AFFILIATES) -->
+  <section id="stack">
+    <div class="sec-head">
+      <div class="sec-tag" data-es="INFRAESTRUCTURA AUDITADA" data-en="AUDITED INFRASTRUCTURE">INFRAESTRUCTURA AUDITADA</div>
+      <h2 data-es="⚙️ Stack Oficial del Laboratorio TAURIX" data-en="⚙️ Official TAURIX Lab Stack">⚙️ Stack Oficial del Laboratorio TAURIX</h2>
+      <p data-es="Las 4 herramientas reales que sustentan nuestras auditorías de 200M ticks, alertas cuantitativas y ejecución 24/7 en la nube."
+         data-en="The 4 core infrastructure tools powering our 200M-tick audits, quantitative alerting, and 24/7 cloud execution.">
+        Las 4 herramientas reales que sustentan nuestras auditorías de 200M ticks, alertas cuantitativas y ejecución 24/7 en la nube.
+      </p>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div>
+          <div class="stack-cat" data-es="GRÁFICOS &amp; ALERTAS" data-en="CHARTS &amp; WEBHOOKS">GRÁFICOS &amp; ALERTAS</div>
+          <h3>TradingView</h3>
+          <p data-es="Plataforma estándar para visualización multi-mercado, Pine Script y envío de alertas Webhook hacia tus bots Python."
+             data-en="Industry-standard charting, Pine Script prototyping, and low-latency Webhook alerts into Python execution engines.">
+            Plataforma estándar para visualización multi-mercado, Pine Script y envío de alertas Webhook hacia tus bots Python.
+          </p>
+        </div>
+        <!-- AFFILIATE_URL_TRADINGVIEW -->
+        <a class="btn btn-outline" href="https://www.tradingview.com/" target="_blank" rel="noopener sponsored"
+           data-es="Explorar TradingView ↗" data-en="Explore TradingView ↗">Explorar TradingView ↗</a>
+      </div>
+
+      <div class="stack-card">
+        <div>
+          <div class="stack-cat" data-es="DATOS HISTÓRICOS CME" data-en="CME HISTORICAL DATA">DATOS HISTÓRICOS CME</div>
+          <h3>Databento</h3>
+          <p data-es="Datos institucionales de futuros CME (1 minuto, L1/L2 y ticks reales) sin huecos para auditorías walk-forward reproducibles."
+             data-en="Institutional CME futures data (1-min, L1/L2, and raw ticks) for clean, reproducible walk-forward backtesting.">
+            Datos institucionales de futuros CME (1 minuto, L1/L2 y ticks reales) sin huecos para auditorías walk-forward reproducibles.
+          </p>
+        </div>
+        <!-- AFFILIATE_URL_DATABENTO -->
+        <a class="btn btn-outline" href="https://databento.com/" target="_blank" rel="noopener sponsored"
+           data-es="Explorar Databento ↗" data-en="Explore Databento ↗">Explorar Databento ↗</a>
+      </div>
+
+      <div class="stack-card">
+        <div>
+          <div class="stack-cat" data-es="CUENTAS FONDEADAS FUTUROS" data-en="FUTURES PROP-FIRMS">CUENTAS FONDEADAS FUTUROS</div>
+          <h3 data-es="Prop-Firms (Topstep / Apex)" data-en="Prop-Firms (Topstep / Apex)">Prop-Firms (Topstep / Apex)</h3>
+          <p data-es="Evaluaciones de futuros CME compatibles con portafolios escalonados. Aplica siempre nuestro Guard Kit y conciliación de comisiones."
+             data-en="CME futures evaluations compatible with staggered multi-account portfolios. Always pair with strict fee reconciliation and Guard Kit locks.">
+            Evaluaciones de futuros CME compatibles con portafolios escalonados. Aplica siempre nuestro Guard Kit y conciliación de comisiones.
+          </p>
+        </div>
+        <!-- AFFILIATE_URL_PROPFIRM -->
+        <a class="btn btn-outline" href="https://www.topstep.com/" target="_blank" rel="noopener sponsored"
+           data-es="Ver Infraestructura Prop-Firm ↗" data-en="Explore Prop-Firm Setup ↗">Ver Infraestructura Prop-Firm ↗</a>
+      </div>
+
+      <div class="stack-card">
+        <div>
+          <div class="stack-cat" data-es="SERVIDORES LINUX 24/7" data-en="24/7 CLOUD VPS">SERVIDORES LINUX 24/7</div>
+          <h3>Cloud VPS (Hetzner / Oracle)</h3>
+          <p data-es="Servidores Ubuntu 24/7 con cron confiable y baja latencia para ejecutar auditorías, notificaciones Telegram y sistemas Python sin cortes."
+             data-en="Reliable 24/7 Ubuntu VPS infrastructure for uninterrupted cron scheduling, Telegram quant feeds, and Python risk daemons.">
+            Servidores Ubuntu 24/7 con cron confiable y baja latencia para ejecutar auditorías, notificaciones Telegram y sistemas Python sin cortes.
+          </p>
+        </div>
+        <!-- AFFILIATE_URL_VPS -->
+        <a class="btn btn-outline" href="https://www.hetzner.com/cloud" target="_blank" rel="noopener sponsored"
+           data-es="Explorar Cloud VPS ↗" data-en="Explore Cloud VPS ↗">Explorar Cloud VPS ↗</a>
+      </div>
+    </div>
+
+    <div class="stack-disclosure"
+         data-es="Transparencia: Algunos enlaces de esta sección pueden ser enlaces de socio/afiliado sin costo adicional para ti. Solo listamos herramientas que cumplen nuestros estándares técnicos de ingeniería."
+         data-en="Disclosure: Some links in this section may be partner/affiliate links at zero extra cost to you. We only list infrastructure that meets our engineering standards.">
+      Transparencia: Algunos enlaces de esta sección pueden ser enlaces de socio/afiliado sin costo adicional para ti. Solo listamos herramientas que cumplen nuestros estándares técnicos de ingeniería.
+    </div>
+  </section>
+
+  <!-- ANTI-SCAM MANIFESTO -->
+  <section id="manifiesto">
+    <div class="manifesto">
+      <div class="sec-tag" data-es="TRANSPARENCIA INSTITUCIONAL" data-en="INSTITUTIONAL TRANSPARENCY">TRANSPARENCIA INSTITUCIONAL</div>
+      <h2 style="font-size:1.9rem;color:#fff;margin-top:8px;" data-es="🛡️ Manifiesto Anti-Estafas TAURIX" data-en="🛡️ TAURIX Anti-Scam &amp; Audit Manifesto">🛡️ Manifiesto Anti-Estafas TAURIX</h2>
+      <div class="manifesto-grid">
+        <div class="m-item">
+          <h4 data-es="1. Prerregistro Estricto" data-en="1. Written Pre-Registration">1. Prerregistro Estricto</h4>
+          <p data-es="Definimos hipótesis y reglas de aprobación antes de correr cualquier prueba histórica." data-en="Hypotheses and pass criteria are written before running historical tests.">Definimos hipótesis y reglas de aprobación antes de correr cualquier prueba histórica.</p>
+        </div>
+        <div class="m-item">
+          <h4 data-es="2. Costos y Riesgos Reales" data-en="2. Reconciled Real Friction">2. Costos y Riesgos Reales</h4>
+          <p data-es="Publicamos rentabilidad junto con comisiones reales, drawdown y las reglas que descartamos." data-en="We publish returns alongside real fees, drawdowns, and rejected rules.">Publicamos rentabilidad junto con comisiones reales, drawdown y las reglas que descartamos.</p>
+        </div>
+        <div class="m-item">
+          <h4 data-es="3. Cero Venta de Señales" data-en="3. Zero Signal Selling">3. Cero Venta de Señales</h4>
+          <p data-es="Nunca vendemos alertas, nunca manejamos capital de terceros ni pedimos cripto por DM." data-en="We never sell trade signals, manage third-party funds, or DM asking for crypto.">Nunca vendemos alertas, nunca manejamos capital de terceros ni pedimos cripto por DM.</p>
+        </div>
+        <div class="m-item">
+          <h4 data-es="4. Auditable Gratis ($0)" data-en="4. Free Verification ($0)">4. Auditable Gratis ($0)</h4>
+          <p data-es="Cualquiera puede verificar nuestra calidad con el Starter Pack gratuito y libros con ISBN." data-en="Anyone can verify our quality via the $0 Starter Pack and ISBN-published Amazon books.">Cualquiera puede verificar nuestra calidad con el Starter Pack gratuito y libros con ISBN.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="socials">
+      <a href="https://t.me/TaurixQuantLab" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://youtube.com/@TAURIXQuantLab" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/TaurixQuant" target="_blank" rel="noopener">X (@TaurixQuant)</a>
+      <a href="https://www.instagram.com/taurixquant/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@taurixquant" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/profile.php?id=61597498013552" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.reddit.com/user/TaurixQuantLab/" target="_blank" rel="noopener">Reddit</a>
+      <a href="mailto:taurixquantlab@gmail.com">taurixquantlab@gmail.com</a>
+    </div>
+    <div>© 2026 <strong>TAURIX Quant Lab</strong> — Quant Systems &amp; Prop-Firm Engineering.</div>
+    <p class="disclaimer"
+       data-es="Aviso legal: Todo el contenido, investigación, libros y software de TAURIX Quant Lab tiene fines estrictamente educativos y de ingeniería de software. No constituye asesoría financiera, recomendación de inversión ni garantía de rendimientos futuros. El trading de futuros y opciones conlleva riesgo sustancial de pérdida."
+       data-en="Legal Disclaimer: All research, books, and software published by TAURIX Quant Lab are strictly for educational and software engineering purposes. Nothing constitutes financial advice or a guarantee of future returns. Futures and options trading involves substantial risk of loss.">
+      Aviso legal: Todo el contenido, investigación, libros y software de TAURIX Quant Lab tiene fines estrictamente educativos y de ingeniería de software. No constituye asesoría financiera, recomendación de inversión ni garantía de rendimientos futuros. El trading de futuros y opciones conlleva riesgo sustancial de pérdida.
+    </p>
+  </div>
+</footer>
+
+<script>
+  let curLang = 'es';
+  function toggleLang() {
+    curLang = curLang === 'es' ? 'en' : 'es';
+    document.documentElement.lang = curLang;
+    document.querySelectorAll('[data-es][data-en]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + curLang);
+    });
+    calcFriction();
+  }
+  function calcFriction() {
+    const trades = +document.getElementById('rTrades').value;
+    const cts = +document.getElementById('rCts').value;
+    const ticks = +document.getElementById('rTicks').value;
+    document.getElementById('vTrades').textContent = trades;
+    document.getElementById('vCts').textContent = cts;
+    document.getElementById('vTicks').textContent = ticks;
+    const annualCts = trades * cts * 50;
+    const apiCost = Math.round(annualCts * 0.72);
+    const realCost = Math.round(annualCts * (1.22 + ticks * 1.25));
+    const drag = realCost - apiCost;
+    document.getElementById('oAnnualCts').textContent = annualCts.toLocaleString('en-US');
+    document.getElementById('oApiCost').textContent = '$' + apiCost.toLocaleString('en-US');
+    document.getElementById('oRealCost').textContent = '$' + realCost.toLocaleString('en-US');
+    document.getElementById('oDrag').textContent = '−$' + drag.toLocaleString('en-US') + (curLang === 'es' ? ' / año' : ' / yr');
+  }
+  calcFriction();
+</script>
+</body>
+</html>
